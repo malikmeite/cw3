@@ -1,0 +1,218 @@
+# CleanWith360 - Professional Cleaning Service Website
+
+A modern, responsive website for CleanWith360 cleaning services with integrated booking system and Supabase database.
+
+## 🚀 Features
+
+### Frontend
+- **Responsive Design**: Mobile-first approach with Tailwind CSS
+- **Modern UI**: Clean, professional design with smooth animations
+- **Accessibility**: WCAG 2.1 AA compliant with proper ARIA labels
+- **Performance**: Optimized images and efficient code structure
+
+### Booking System
+- **Production-ready Forms**: Comprehensive validation and error handling
+- **Real-time Validation**: Client-side validation with user-friendly messages
+- **Spam Protection**: Honeypot fields and rate limiting
+- **Security**: Input sanitization and HTTPS enforcement
+
+### Database Integration
+- **Supabase Backend**: Secure, scalable database with Row Level Security
+- **Data Validation**: Server-side validation with constraints
+- **Analytics**: Form submission tracking with Google Analytics
+
+## 🗄️ Database Schema
+
+### Submissions Table
+```sql
+CREATE TABLE submissions (
+  id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  name text NOT NULL CHECK (length(trim(name)) >= 2),
+  email text NOT NULL CHECK (email ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'),
+  phone text,
+  address text,
+  service text NOT NULL CHECK (length(trim(service)) > 0),
+  date date NOT NULL CHECK (date >= CURRENT_DATE),
+  created_at timestamptz DEFAULT now()
+);
+```
+
+## 🔧 Setup Instructions
+
+### Environment Variables
+Create a `.env` file in the root directory:
+
+```env
+# Supabase Configuration
+VITE_SUPABASE_URL=your_supabase_project_url
+VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+
+# Google Analytics Configuration (Optional)
+VITE_GA_TRACKING_ID=G-XXXXXXXXXX
+```
+
+### Supabase Setup
+1. Create a new Supabase project
+2. Run the migration file: `supabase/migrations/create_submissions_table.sql`
+3. Copy your project URL and anon key to the `.env` file
+4. Enable Row Level Security policies as defined in the migration
+
+### Local Development
+```bash
+# Install dependencies
+npm install
+
+# Start development server
+npm run dev
+
+# Build for production
+npm run build
+```
+
+## 📱 Services Offered
+
+- **Residential Cleaning** - Complete home cleaning (From £60)
+- **Staircase Cleaning** - Professional stair cleaning (From £35)
+- **Pressure Washing** - Exterior surface cleaning (From £80)
+- **Upholstery Cleaning** - Furniture and fabric cleaning (From £45)
+- **Custom Packages** - Tailored cleaning solutions (Quote on request)
+
+## 🔒 Security Features
+
+### Client-Side Protection
+- Input sanitization and validation
+- Honeypot spam protection
+- Rate limiting (3 attempts per 5 minutes)
+- CSRF protection with form tokens
+
+### Server-Side Security
+- Row Level Security (RLS) enabled
+- Email format validation constraints
+- Date validation (future dates only)
+- SQL injection prevention
+
+### Privacy & Compliance
+- GDPR compliant data handling
+- SSL encryption for all communications
+- Secure data storage with Supabase
+- No sensitive data in client-side code
+
+## 📊 Form Validation
+
+### Required Fields
+- **Name**: Minimum 2 characters, letters/spaces/hyphens only
+- **Email**: Valid email format with regex validation
+- **Service**: Must select from predefined options
+- **Date**: Must be today or future date
+
+### Optional Fields
+- **Phone**: UK format validation if provided
+- **Address**: Service location (up to 500 characters)
+
+### Error Handling
+- Real-time validation feedback
+- Accessible error messages with ARIA labels
+- Focus management for better UX
+- Comprehensive server-side validation
+
+## 🎨 Design System
+
+### Colors
+- **Primary**: Blue (#3B82F6) to Cyan (#06B6D4) gradients
+- **Success**: Green (#10B981)
+- **Error**: Red (#EF4444)
+- **Neutral**: Gray scale for text and backgrounds
+
+### Typography
+- **Headings**: Bold, clear hierarchy
+- **Body**: Readable line height (1.6)
+- **Forms**: Clear labels and helpful text
+
+### Components
+- **Cards**: Elevated with subtle shadows
+- **Buttons**: Gradient backgrounds with hover effects
+- **Forms**: Clean inputs with icon indicators
+- **Animations**: Smooth transitions respecting motion preferences
+
+## 📞 Contact Information
+
+- **Phone**: 07464 249 469
+- **Email**: cleanwith360@gmail.com
+- **WhatsApp**: +447464249469
+
+### Social Media
+- **TikTok**: @cleanwith360
+- **Instagram**: @cleanwith.360
+- **Facebook**: @cleanwith360
+
+## 🚀 Deployment
+
+The site is configured for easy deployment to:
+- **Netlify** (recommended)
+- **Vercel**
+- **Any static hosting provider**
+
+### Build Command
+```bash
+npm run build
+```
+
+### Environment Variables (Production)
+Ensure all environment variables are set in your hosting provider's dashboard.
+
+## 📈 Analytics & Monitoring
+
+### Google Analytics Integration
+- Form submission tracking
+- Button click tracking
+- Service selection tracking
+- Page view analytics
+
+### Performance Monitoring
+- Core Web Vitals tracking
+- Error logging and reporting
+- User interaction analytics
+
+## 🛠️ Technical Stack
+
+- **Frontend**: React 18 + TypeScript
+- **Styling**: Tailwind CSS
+- **Database**: Supabase (PostgreSQL)
+- **Analytics**: Google Analytics 4
+- **Icons**: Lucide React
+- **Build Tool**: Vite
+- **Deployment**: Netlify
+
+## 📝 Code Quality
+
+### Standards
+- TypeScript for type safety
+- ESLint for code quality
+- Prettier for code formatting
+- JSDoc comments for documentation
+
+### Testing
+- Form validation testing
+- Accessibility testing
+- Cross-browser compatibility
+- Mobile responsiveness testing
+
+## 🔄 Maintenance
+
+### Regular Tasks
+- Monitor form submissions
+- Update service pricing
+- Review analytics data
+- Security updates
+
+### Database Maintenance
+- Regular backups via Supabase
+- Monitor query performance
+- Review RLS policies
+- Clean up old submissions if needed
+
+---
+
+**Built with ❤️ for CleanWith360**
+
+For support or questions, contact: cleanwith360@gmail.com
